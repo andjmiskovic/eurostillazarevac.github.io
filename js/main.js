@@ -2,7 +2,7 @@
   'use strict';
   const menu = document.querySelector('.menu-toggle');
   const nav = document.querySelector('#main-nav');
-  const mobile = window.matchMedia('(max-width: 640px)');
+  const mobile = window.matchMedia('(max-width: 900px)');
   let menuOpen = false;
 
   function updateMenu(open = false) {
@@ -18,7 +18,7 @@
   nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     if (mobile.matches) {
       updateMenu();
-      const target = document.querySelector(a.getAttribute('href'));
+      const target = a.getAttribute('href').startsWith('#') ? document.getElementById(a.hash.slice(1)) : null;
       if (target) {
         target.setAttribute('tabindex', '-1');
         target.focus({preventScroll: true});
@@ -33,8 +33,9 @@
   });
 
   const navLinks = [...nav.querySelectorAll('a')];
-  const sections = navLinks.map(link => document.querySelector(link.hash)).filter(Boolean);
+  const sections = navLinks.filter(link => link.getAttribute('href').startsWith('#')).map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
   function updateNav() {
+    if (!sections.length) return;
     const offset = window.scrollY + 150;
     const sorted = [...sections].sort((a,b) => a.offsetTop - b.offsetTop);
     let active = sorted[0]?.id;
@@ -44,8 +45,11 @@
   window.addEventListener('scroll', updateNav, { passive:true });
   updateNav();
 
+  const year = document.querySelector('#year');
+  if (year) year.textContent = String(new Date().getFullYear());
   const cards = [...document.querySelectorAll('.gallery-item')];
   const controls = document.querySelector('.gallery-controls');
+  if (!controls || !cards.length) return;
   const buttons = [...controls.querySelectorAll('.filter-button')];
   const more = document.querySelector('.gallery-more');
   const status = document.querySelector('#gallery-status');
@@ -114,5 +118,4 @@
       if (lastFocus) lastFocus.focus({preventScroll:true});
     });
   }
-  document.querySelector('#year').textContent = String(new Date().getFullYear());
 })();
