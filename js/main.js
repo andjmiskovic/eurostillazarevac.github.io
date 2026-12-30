@@ -48,26 +48,17 @@
   const year = document.querySelector('#year');
   if (year) year.textContent = String(new Date().getFullYear());
   const cards = [...document.querySelectorAll('.gallery-item')];
-  const controls = document.querySelector('.gallery-controls');
-  if (!controls || !cards.length) return;
-  const buttons = [...controls.querySelectorAll('.filter-button')];
+  if (!cards.length) return;
   const more = document.querySelector('.gallery-more');
   const status = document.querySelector('#gallery-status');
-  let category = 'interior';
-  let count = 3;
-  controls.hidden = false;
+  let count = more ? 3 : cards.length;
 
   function updateGallery() {
-    const matching = cards.filter(card => card.dataset.category === category);
-    cards.forEach(card => {card.hidden = card.dataset.category !== category || matching.indexOf(card) >= count;});
-    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
-    more.hidden = matching.length <= count;
-    status.textContent = 'Prikazano ' + Math.min(count, matching.length) + ' od ' + matching.length + ' fotografija.';
+    cards.forEach((card, i) => {card.hidden = i >= count;});
+    if (more) more.hidden = cards.length <= count;
+    if (status) status.textContent = 'Prikazano ' + Math.min(count, cards.length) + ' od ' + cards.length + ' fotografija.';
   }
-  function selectCategory(next) {category = next; count = 3; updateGallery();}
-  buttons.forEach(button => button.addEventListener('click', () => selectCategory(button.dataset.filter)));
-  document.querySelectorAll('[data-show-gallery]').forEach(a => a.addEventListener('click', () => selectCategory(a.dataset.showGallery)));
-  more.addEventListener('click', () => {count += 6; updateGallery();});
+  if (more) more.addEventListener('click', () => {count += 6; updateGallery();});
   updateGallery();
 
   const dialog = document.querySelector('#lightbox');
@@ -96,7 +87,7 @@
       const link = card.querySelector('.gallery-open');
       link.addEventListener('click', event => {
         event.preventDefault();
-        photos = cards.filter(c => c.dataset.category === category).map(c => c.querySelector('.gallery-open'));
+        photos = cards.map(c => c.querySelector('.gallery-open'));
         index = photos.indexOf(link);
         lastFocus = link;
         renderImage();
