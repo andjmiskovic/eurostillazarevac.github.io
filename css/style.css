@@ -521,3 +521,12 @@ body.lightbox-open{overflow:hidden}
   .blog-article-action{padding-inline:20px}
   .blog-related .blog-card-copy h3{font-size:2rem}
 }
+
+/* Homepage photography and consistent location contacts */
+.hero-media>img[src*="/home/"]{object-position:50% 57%}
+.about-media-team img{object-position:50% 45%}
+.contact-media img[src*="/home/"]{object-position:50% 54%}
+.location-actions .location-phone{gap:9px;white-space:nowrap;min-width:154px}
+.location-phone-icon{flex-shrink:0}
+.location-actions .button{min-height:44px}
+@media(max-width:480px){.location-actions{width:100%;gap:10px}.location-actions .button{flex:1 1 auto;padding:10px 13px}.location-actions .location-phone{min-width:148px}}

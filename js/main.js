@@ -51,7 +51,7 @@
   if (!cards.length) return;
   const more = document.querySelector('.gallery-more');
   const status = document.querySelector('#gallery-status');
-  let count = more ? 3 : cards.length;
+  let count = more ? 6 : cards.length;
 
   function updateGallery() {
     cards.forEach((card, i) => {card.hidden = i >= count;});
